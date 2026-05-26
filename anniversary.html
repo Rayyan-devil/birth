@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Commemorate work anniversaries and corporate milestones with appreciation messages and curated shareable cards.">
+    <title>Work Anniversary Workspace! 🎖️</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="anniversary.css">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+</head>
+<body class="anniversary-body">
+    <nav class="site-nav">
+        <div class="nav-inner">
+            <a class="brand" href="index.html">EventGreeting</a>
+            <button id="nav-toggle" class="nav-toggle" aria-label="Toggle navigation">☰</button>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="wedding.html">Wedding</a></li>
+                <li><a href="birthday.html">Birthday</a></li>
+                <li><a href="festival.html">Festival</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="blur-glow positioning-sky-one"></div>
+    <div class="blur-glow positioning-sky-two"></div>
+
+    <div class="wrapper">
+        <div id="auth-screen" class="panel hidden-view glass-card text-center" style="background: rgba(6, 18, 16, 0.6); border-color: rgba(15, 118, 110, 0.2); max-width: 420px; margin: 60px auto;">
+            <span class="mini-badge" style="color: #0891b2; border-color: rgba(15, 118, 110, 0.3);">Protected Transmission</span>
+            <h2 class="title-heading" style="font-size: 24px; margin-bottom: 12px;">Authentication Required</h2>
+            <input type="password" id="vault-password" class="form-input text-center" placeholder="••••••••" style="max-width:320px; margin: 0 auto 20px; display:block; letter-spacing:4px;">
+            <button id="auth-verify-btn" class="btn-primary-sky" style="border:none;">Decrypt Stream</button>
+        </div>
+
+        <div id="input-screen" class="glass-card dynamic-tracer">
+            <div class="card-glow-overlay"></div>
+            <div class="panel-header">
+                <span class="mini-badge badge-sky">System Operations Control</span>
+                <h2 class="form-title">Configure Anniversary Engine</h2>
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label">Employee Name</label>
+                <input type="text" id="input-name" class="form-input" placeholder="e.g. Rayyan Malik">
+            </div>
+            <div class="form-group">
+                <label class="form-label">Years of Dedication</label>
+                <input type="number" id="input-extra" class="form-input" placeholder="e.g. 5">
+            </div>
+            <div class="form-group">
+                <label class="form-label">Corporate Appreciation Text</label>
+                <textarea id="input-msg" class="form-textarea" placeholder="Write corporate appreciation text..."></textarea>
+            </div>
+
+            <div class="form-group" style="margin-top:16px;">
+                <label class="form-label">Vault Key (Optional)</label>
+                <input type="text" id="input-password" class="form-input" placeholder="Password">
+            </div>
+            <div class="form-group" style="margin-top:16px;">
+                <label class="form-label">Lifecycle Limit</label>
+                <select id="input-expiry" class="form-input">
+                    <option value="3600000" selected>1 Hour</option>
+                    <option value="86400000">1 Day</option>
+                    <option value="604800000">1 Week</option>
+                </select>
+            </div>
+            
+            <button id="generate-btn" class="btn-primary-sky">Deploy Corporate Milestone</button>
+            
+            <div id="output-block" class="logic-hidden output-container hidden-element" style="margin-top:18px;">
+                <label class="form-label highlight-text">Generated Stream URL:</label>
+                <div class="output-flex-wrap">
+                    <input type="text" id="output-url" class="form-input read-only-input" readonly>
+                    <button id="copy-btn" class="btn-secondary-sky">Copy Link</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="display-screen" class="anniversary-card glass-card hidden-view">
+            <span class="milestone-badge font-neon">🎖️ Corporate Milestone Node</span>
+            <div class="diamond-pulse-animation">💎</div>
+            <h1 id="anniversary-title" class="title-heading">Happy 5th Work Anniversary!</h1>
+            <p id="anniversary-message" class="message-text">Message Content</p>
+            <button onclick="fireCorporateConfetti()" class="btn-primary-sky" style="margin-top: 25px;">Re-Execute Success Confetti</button>
+            <button onclick="daro()" class="btn-primary-sky" style="margin-top: 12px; background: linear-gradient(135deg, #0ea5e9 0%, #38bdf8 100%); border:none;">💥 Blast All (daro)</button>
+            <button onclick="shareToWorld()" class="btn-secondary" style="margin-top: 12px; background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%); border:none; color:#fff; width:100%; padding:12px;">📤 Share to World</button>
+        </div>
+    </div>
+
+    <script>
+        document.querySelectorAll('.dynamic-tracer').forEach(card => {
+            card.addEventListener('mousemove', e => {
+                const rect = card.getBoundingClientRect();
+                card.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
+                card.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
+            });
+        });
+    </script>
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div class="footer-col">
+                <strong>EventGreeting.com</strong>
+                <p class="muted">Small, elegant greeting generator for professional occasions.</p>
+            </div>
+            <div class="footer-col">
+                <a href="mailto:hello@example.com">Contact</a>
+                <a href="https://github.com/" target="_blank" rel="noopener">GitHub</a>
+            </div>
+            <div class="footer-col muted">© 2026 EventGreeting.com</div>
+        </div>
+    </footer>
+
+    <script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Create personalized birthday greetings with optional image, password protection, and a shareable cloud link.">
+    <title>Happy Birthday Celebration Workspace! ✨</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="birthday.css">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+</head>
+<body class="birthday-body">
+    <nav class="site-nav">
+        <div class="nav-inner">
+            <a class="brand" href="index.html">EventGreeting</a>
+            <button id="nav-toggle" class="nav-toggle" aria-label="Toggle navigation">☰</button>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="wedding.html">Wedding</a></li>
+                <li><a href="birthday.html">Birthday</a></li>
+                <li><a href="festival.html">Festival</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="glow-orb active-one"></div>
+    <div class="glow-orb active-two"></div>
+
+    <div id="global-loader" class="global-loader logic-hidden">
+        <div class="spinner-box">
+            <div class="configure-border-1"></div>
+            <div class="configure-border-2"></div>
+        </div>
+        <p class="loader-text" style="color: #c084fc;">Processing Greeting Vector...</p>
+    </div>
+
+    <div class="wrapper" style="width:100%; max-width:640px; z-index: 10; margin:0 auto;">
+
+        <div id="auth-screen" class="panel hidden-view glass-card text-center auth-screen">
+            <span class="event-badge" style="color: #ef4444; border-color: rgba(239, 68, 68, 0.3);">Protected Transmission</span>
+            <h2 class="title-heading" style="font-size: 24px; margin-bottom: 12px;">Authentication Required</h2>
+            <input type="password" id="vault-password" class="form-input text-center" placeholder="••••••••" style="max-width:320px; margin: 0 auto 20px; display:block; letter-spacing:4px;">
+            <button id="auth-verify-btn" class="btn-primary" style="background: linear-gradient(135deg, #a855f7 0%, #6366f1 100%);">Decrypt Stream</button>
+        </div>
+
+        <div id="form-screen" class="panel glass-card form-screen">
+            <button onclick="window.location.href='index.html'" class="back-link" style="color: #c084fc; background: none; border:none; cursor:pointer; margin-bottom:15px; display:block; font-weight:600; transition: all 0.3s ease;" title="Go back to main menu">← Back to Main Menu</button>
+            <h2 class="title-heading" style="font-size: 26px; text-align:left; margin-bottom:5px;">Setup Birthday Record</h2>
+            <p style="color:#a78bfa; font-size:13px; margin-bottom:25px;">Fill the configuration fields to establish a dynamic cloud link.</p>
+
+            <div class="form-group" style="margin-bottom: 18px;">
+                <label class="form-label">Recipient Full Name</label>
+                <input type="text" id="input-name" class="form-input" placeholder="e.g., Sir Adnan" required>
+            </div>
+            <div class="form-group" style="margin-bottom: 18px;">
+                <label class="form-label">Custom Message <span style="color: var(--accent-2);">*</span></label>
+                <textarea id="input-message" class="form-input" placeholder="Write birthday greetings..." style="height:100px; resize:none;" required></textarea>
+                <small style="color: var(--accent-2); font-size: 11px; margin-top: 6px; display: block;">Max 500 characters</small>
+            </div>
+
+            <div class="ai-control-layer" style="margin: 15px 0; padding: 12px; border: 1px solid rgba(168, 85, 247, 0.2); border-radius: 12px; background: rgba(168, 85, 247, 0.03);">
+                <label style="display:block; font-size: 11px; color: #c084fc; margin-bottom: 8px; text-transform: uppercase; font-weight:700; letter-spacing:1px;">AI Celebration Refiner</label>
+                <button type="button" id="ai-enhance-btn" class="btn-primary" style="width: 100%; padding: 12px; background: linear-gradient(135deg, #6366f1 0%, #a855f7 100%); border:none;">
+                        🎉 Craft Premium Birthday Wishes
+                </button>
+            </div>
+
+            <div style="display:grid; grid-template-columns: 1fr 1fr; gap:15px; margin-bottom:18px;">
+                <div class="form-group">
+                    <label class="form-label">Vault Key (Optional)</label>
+                    <input type="password" id="input-password" class="form-input" placeholder="Protect with password">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Lifecycle Limit</label>
+                    <select id="input-expiry" class="form-input" style="background-color:black;">
+                        <option value="3600000" selected>1 Hour</option>
+                        <option value="86400000">1 Day</option>
+                        <option value="604800000">1 Week</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-group" style="margin-bottom: 24px;">
+                <label class="form-label" style="color:#cbd5e1; display:block; margin-bottom:6px; font-size:12px; font-weight:600;">Profile Image (Optional)</label>
+                <div id="drop-zone" class="drop-zone">
+                    <input type="file" id="input-photo" accept="image/*">
+                    <span id="file-status" class="file-status">📁 Click to browse or drag image here</span>
+                </div>
+            </div>
+
+            <button id="submit-btn" class="btn-primary btn-full">Compile Birthday Link</button>
+
+            <div id="link-output-box" class="hidden-element link-output-box">
+                <label class="form-label" style="color: #c084fc; font-size:12px; display:block; margin-bottom:8px; font-weight: 600;">✓ Generated Cloud Link:</label>
+                <div style="display:flex; gap:10px;">
+                    <input type="text" id="output-url" class="read-only-input" readonly>
+                    <button id="copy-btn" class="btn-secondary" style="padding:10px 15px; white-space: nowrap;">Copy Link</button>
+                </div>
+                <small style="color: #a78bfa; font-size: 11px; margin-top: 8px; display: block;">Share this link with the birthday person!</small>
+            </div>
+        </div>
+
+        <div id="display-screen" class="birthday-card hidden-view" aria-live="polite">
+            <span class="event-badge">✨ Live Event Timeline</span>
+            <div id="avatar-container" class="profile-frame hidden-view">
+                <img id="user-avatar" src="" alt="Birthday Star" loading="lazy">
+            </div>
+            <div class="cake-icon-animation">🎂</div>
+            <h1 id="bday-title" class="title-heading">Happy Birthday!</h1>
+            <p id="bday-message" class="message-text">Message Content</p>
+            <div style="display: flex; flex-direction: column; gap: 12px; margin-top: 24px;">
+                <button onclick="triggerConfettiRain()" class="btn-primary" style="padding: 14px; font-size: 15px;">🎉 Celebrate with Confetti</button>
+                <button onclick="daro()" class="btn-primary" style="padding: 14px; font-size: 14px; background: linear-gradient(135deg, #ec4899 0%, #a855f7 100%);">💥 Blast All (daro) — Ultimate Celebration</button>
+                <button onclick="shareToWorld()" class="btn-secondary" style="padding: 14px; font-size: 14px; background: linear-gradient(135deg, #06b6d4 0%, #0891b2 100%); border:none; color:#fff;">📤 Share to World</button>
+                <button id="make-own-birthday" class="btn-secondary" style="padding: 14px; font-size: 15px; font-weight: 600;">Make your own for your favourite person 🎉</button>
+            </div>
+        </div>
+
+    </div>
+    
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div class="footer-col">
+                <strong>EventGreeting.com</strong>
+                <p class="muted">Professional greeting generator for all your special occasions. Create memorable moments instantly.</p>
+            </div>
+            <div class="footer-col">
+                <a href="mailto:support@eventgreeting.com" title="Send us an email">📧 Support</a>
+                <a href="https://github.com/eventgreeting" target="_blank" rel="noopener" title="Visit our GitHub">🔗 GitHub</a>
+                <a href="#privacy" title="Privacy Policy">📋 Privacy</a>
+            </div>
+            <div class="footer-col muted">
+                <div>© 2026 EventGreeting.com</div>
+                <div style="font-size: 11px; margin-top: 8px;">Built with ❤️ for special moments</div>
+            </div>
+        </div>
+    </footer>
+
+    <script type="module" src="app.js"></script>
+</body>
+</html>

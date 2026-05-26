@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Craft advanced festive greetings with secure cloud integration and AI refiner.">
+    <title>Premium Festival Workspace 🌙</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="festival.css">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+</head>
+<body class="festival-body">
+    
+    <div class="glow-orb positioning-emerald-one"></div>
+    <div class="glow-orb positioning-emerald-two"></div>
+    <div class="glow-orb positioning-gold-three"></div>
+
+    <nav class="site-nav">
+        <div class="nav-inner">
+            <a class="brand" href="index.html">EventGreeting</a>
+            <button id="nav-toggle" class="nav-toggle" aria-label="Toggle navigation">☰</button>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="birthday.html">Birthday</a></li>
+                <li><a href="festival.html" class="active">Festival</a></li>
+                <li><a href="soory.html">Sorry</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="wrapper">
+        
+        <div id="form-screen" class="glass-card dynamic-tracer form-screen">
+            <div class="card-header-meta">
+                <span class="festival-badge">Workspace Elite v3.0</span>
+                <span class="secure-badge">🔒 Cloud Secured</span>
+            </div>
+            <h2 class="section-title">Festival Greeting Generator</h2>
+            <p class="muted-text">Create high-end, password-protected festive cards with cloud database backup.</p>
+
+            <form id="festival-form" style="margin-top: 28px; display: flex; flex-direction: column; gap: 22px;">
+                <div>
+                    <label class="input-label">Your Name / Corporate Brand</label>
+                    <input type="text" id="input-name" class="input-field" placeholder="e.g., Rayyan Tech" required>
+                </div>
+
+                <div>
+                    <label class="input-label">Select Occasion / Festival Header</label>
+                    <input type="text" id="input-extra" class="input-field" placeholder="e.g., Eid-ul-Adha Mubarak" value="Eid-ul-Adha Mubarak">
+                </div>
+
+                <div>
+                    <label class="input-label">Blessing Message</label>
+                    <textarea id="input-msg" class="input-field" rows="4" placeholder="Write premium blessings or use our AI workspace refiner..." required></textarea>
+                </div>
+
+                <div class="ai-control-layer">
+                    <label class="ai-mini-label">AI Workspace Workspace Refiner</label>
+                    <button type="button" id="ai-enhance-btn" class="btn-secondary-emerald">
+                        ✨ Auto-Generate Premium Eid Blessings
+                    </button>
+                </div>
+
+                <div>
+                    <label class="input-label">Set Access Password (Highly Recommended)</label>
+                    <input type="password" id="input-password" class="input-field" placeholder="Create a password to lock this greeting card">
+                    <p style="font-size: 11px; color: #64748b; margin-top: 6px;">Leaving this blank allows everyone with the link to view instantly.</p>
+                </div>
+
+                <button type="submit" class="btn-primary-emerald">
+                    🚀 Generate Secure Festival Link
+                </button>
+            </form>
+
+            <div id="link-output-box" class="terminal-link-box" style="display: none;">
+                <p class="terminal-title">🎉 Cloud Sync Successful! Share Link:</p>
+                <input type="text" id="generated-url-field" class="input-field URL-field-style" readonly>
+                <button id="copy-url-btn" class="btn-secondary-gold">📋 Copy Premium Link</button>
+            </div>
+        </div>
+
+        <div id="password-gate-screen" class="glass-card dynamic-tracer lock-screen" style="display: none; width: 100%; text-align: center;">
+            <div class="lock-icon-wrapper">🔒</div>
+            <h2 class="section-title" style="margin-top: 15px;">Protected Greeting Card</h2>
+            <p class="muted-text">This festive greeting is password encrypted. Enter the correct token to unlock.</p>
+            
+            <div style="margin-top: 24px; display: flex; flex-direction: column; gap: 16px;">
+                <input type="password" id="gate-password-input" class="input-field text-center-placeholder" placeholder="Enter Access Password">
+                <button id="unlock-card-btn" class="btn-primary-emerald">
+                    🔓 Unlock Verification Token
+                </button>
+            </div>
+        </div>
+
+        <div id="view-screen" class="glass-card dynamic-tracer view-screen" style="display: none; width: 100%;">
+            <div class="premium-ribbon">
+                <span class="festival-badge" id="card-badge-occ">🌙 Eid Mubarak</span>
+            </div>
+            
+            <div class="card-content-node" style="text-align: center; padding: 30px 10px 10px;">
+                <h1 id="festival-sender" class="sender-main-tag">
+                    From: Sender
+                </h1>
+                
+                <div class="divider-gold"></div>
+                
+                <p id="festival-message" class="message-text">
+                    Blessing content will inject here dynamically...
+                </p>
+                
+                <div class="view-actions-grid">
+                    <button onclick="fireFestivalConfetti()" class="btn-primary-emerald">
+                        Re-Fire Blessings Vector 🎉
+                    </button>
+                    <a href="festival.html" class="btn-secondary-emerald text-center-flex">
+                        Create Your Own Greeting Card 🌙
+                    </a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // High-End Mouse Coordinates Hologram Tracker
+        document.querySelectorAll('.dynamic-tracer').forEach(card => {
+            card.addEventListener('mousemove', e => {
+                const rect = card.getBoundingClientRect();
+                card.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
+                card.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
+            });
+        });
+    </script>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div class="footer-col">
+                <strong>EventGreeting.com</strong>
+                <p class="muted">Small, elegant greeting generator for professional occasions.</p>
+            </div>
+            <div class="footer-col">
+                <a href="mailto:hello@example.com">Contact</a>
+                <a href="https://github.com/" target="_blank" rel="noopener">GitHub</a>
+            </div>
+            <div class="footer-col muted">© 2026 EventGreeting.com</div>
+        </div>
+    </footer>
+
+    <script type="module" src="app.js"></script>
+</body>
+</html>

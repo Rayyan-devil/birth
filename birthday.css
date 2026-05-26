@@ -1,0 +1,66 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+.birthday-body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background: radial-gradient(circle at center, #0e0720 0%, #03010a 100%);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    color: #f8fafc;
+    padding: 0;
+    margin: 0;
+    position: relative;
+    overflow-x: hidden;
+}
+
+.glow-orb { position: absolute; width: 450px; height: 450px; border-radius: 50%; filter: blur(140px); opacity: 0.3; pointer-events: none; }
+.active-one { top: -10%; left: -10%; background: #6366f1; }
+.active-two { bottom: -10%; right: -10%; background: #a855f7; }
+
+.wrapper { 
+    width: 100%; 
+    max-width: 640px; 
+    margin: 0 auto; 
+    z-index: 10; 
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding-top: 100px;
+    padding-bottom: 40px;
+    padding-left: 24px;
+    padding-right: 24px;
+}
+
+.birthday-body .form-screen {
+    background: rgba(18, 12, 38, 0.72);
+    border-color: rgba(168, 85, 247, 0.2);
+    width: 100%;
+}
+
+/* Baki niche ka aapka pehle wala button aur card styling bilkul same rahega */
+.action-btn {
+    background: linear-gradient(135deg, #6366f1 0%, #a855f7 100%); color: #fff;
+    font-weight: 600; border: none; padding: 16px 32px; border-radius: 14px; cursor: pointer;
+    font-size: 14px; transition: all 0.3s; box-shadow: 0 10px 20px -5px rgba(99,102,241,0.4);
+}
+.action-btn:hover { transform: translateY(-2px); box-shadow: 0 15px 25px -5px rgba(99,102,241,0.6); filter: brightness(1.1); }
+.hidden-view { display: none !important; }
+
+.refire-btn {
+    position: absolute !important;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+    width: 280px !important;
+    height: 50px !important;
+    padding: 0 15px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    background: linear-gradient(135deg, #6366f1 0%, #a855f7 100%); 
+    color: #fff;
+    font-weight: 600;
+}
