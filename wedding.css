@@ -1,0 +1,90 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+.wedding-body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background: radial-gradient(circle at center, #1c050e 0%, #050003 100%);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: #f8fafc;
+    padding: 120px 24px 24px;
+    overflow: auto;
+    position: relative;
+}
+
+.positioning-rose-one { top: -10%; left: -10%; background: rgba(225, 29, 72, 0.12); filter: blur(140px); }
+.positioning-rose-two { bottom: -10%; right: -10%; background: rgba(251, 113, 133, 0.08); filter: blur(140px); }
+
+.wrapper { width: 100%; max-width: 720px; margin: 0 auto; z-index: 10; }
+
+.glass-card {
+    position: relative;
+    background: rgba(255, 255, 255, 0.02) !important;
+    backdrop-filter: blur(24px) saturate(160%);
+    -webkit-backdrop-filter: blur(24px) saturate(160%);
+    border: 1px solid rgba(225, 29, 72, 0.18) !important;
+    border-radius: 28px !important;
+    padding: 40px 30px !important;
+    overflow: hidden;
+    box-shadow: 0 30px 60px -15px rgba(0, 0, 0, 0.7), 0 0 50px -10px rgba(225, 29, 72, 0.05);
+}
+
+.card-glow-overlay {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: radial-gradient(600px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(225, 29, 72, 0.12), transparent 40%);
+    pointer-events: none;
+    z-index: 1;
+}
+
+.mini-badge { display: inline-block; font-size: 10px; font-weight: 700; letter-spacing: 1.5px; padding: 4px 12px; border-radius: 20px; margin-bottom: 14px; text-transform: uppercase; }
+.badge-rose { background: rgba(225, 29, 72, 0.08); border: 1px solid rgba(225, 29, 72, 0.25); color: #fb7185; }
+
+.form-title { font-family: 'Space Grotesk', sans-serif; font-size: 24px; font-weight: 700; color: #ffffff; margin-bottom: 25px; }
+.form-group { margin-bottom: 20px; }
+.form-label { display: block; font-size: 12px; font-weight: 600; color: #94a3b8; margin-bottom: 8px; letter-spacing: 0.5px; }
+
+.form-input, .form-textarea {
+    width: 100%; background: rgba(0, 0, 0, 0.25); border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 12px; padding: 14px 16px; color: #ffffff; font-family: inherit; font-size: 14px;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.form-input:focus, .form-textarea:focus {
+    border-color: rgba(225, 29, 72, 0.5) !important; background: rgba(0, 0, 0, 0.4); box-shadow: 0 0 15px rgba(225, 29, 72, 0.2); outline: none;
+}
+.form-textarea { height: 110px; resize: none; }
+
+.btn-primary-rose {
+    width: 100%; background: linear-gradient(135deg, #e11d48 0%, #be123c 100%); color: #ffffff; font-weight: 600; font-size: 14px;
+    border: none; padding: 16px; border-radius: 12px; cursor: pointer; transition: all 0.3s ease; box-shadow: 0 8px 24px rgba(225, 29, 72, 0.25);
+}
+.btn-primary-rose:hover { transform: translateY(-2px); box-shadow: 0 12px 30px rgba(225, 29, 72, 0.4); filter: brightness(1.1); }
+
+.output-container { margin-top: 24px; padding-top: 20px; border-top: 1px solid rgba(225, 29, 72, 0.15); }
+.output-flex-wrap { display: flex; gap: 10px; }
+.read-only-input { background: rgba(0, 0, 0, 0.4); border-color: rgba(225, 29, 72, 0.2); font-size: 12px; color: #fecdd3; }
+
+.btn-secondary-rose {
+    padding: 0 20px; background: rgba(225, 29, 72, 0.06); border: 1px solid rgba(225, 29, 72, 0.25); color: #fb7185;
+    border-radius: 12px; font-weight: 600; font-size: 13px; cursor: pointer; transition: all 0.2s ease;
+}
+.btn-secondary-rose:hover { background: rgba(225, 29, 72, 0.15); color: #ffffff; }
+
+.wedding-badge {
+    display: inline-block; padding: 6px 16px; background: rgba(225, 29, 72, 0.08); border: 1px solid rgba(225, 29, 72, 0.25);
+    border-radius: 20px; font-size: 11px; font-weight: 700; color: #fb7185; text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 24px;
+}
+.heart-pulse-animation { font-size: 54px; margin-bottom: 20px; animation: heartbeat 1.4s infinite ease-in-out; text-shadow: 0 0 20px rgba(225, 29, 72, 0.5); }
+.tag-sub-heading { color: #f43f5e; margin-bottom: 18px; font-weight: 600; font-size: 15px; letter-spacing: 0.5px; }
+.title-heading { font-family: 'Space Grotesk', sans-serif; font-size: 32px; font-weight: 700; color: #fff; margin-bottom: 14px; }
+.message-text { font-size: 15px; color: #94a3b8; line-height: 1.7; margin-bottom: 20px; }
+
+@keyframes heartbeat {
+    0% { transform: scale(1); }
+    20% { transform: scale(1.12); }
+    40% { transform: scale(1.02); }
+    60% { transform: scale(1.15); }
+    80%, 100% { transform: scale(1); }
+}
+@media (max-width: 576px) { .glass-card { padding: 30px 20px !important; } }

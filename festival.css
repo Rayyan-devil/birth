@@ -1,0 +1,98 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+.festival-body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background: radial-gradient(circle at 50% 30%, #021f18 0%, #010a08 60%, #000000 100%);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    color: #f8fafc;
+    padding: 130px 24px 40px;
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* Elite Layering Glow Components */
+.glow-orb { position: absolute; border-radius: 50%; filter: blur(150px); opacity: 0.25; pointer-events: none; z-index: 1; }
+.positioning-emerald-one { width: 500px; height: 500px; top: -10%; left: -5%; background: #10b981; }
+.positioning-emerald-two { width: 450px; height: 450px; bottom: 5%; right: -5%; background: #059669; }
+.positioning-gold-three { width: 350px; height: 350px; top: 30%; right: 15%; background: #d97706; opacity: 0.12; }
+
+.wrapper { width: 100%; max-width: 600px; margin: 0 auto; z-index: 10; display: flex; flex-direction: column; gap: 24px; }
+
+/* Micro Card Overhaul (Premium Cyber-Glassmorphism) */
+.glass-card {
+    position: relative;
+    background: rgba(10, 25, 20, 0.45) !important;
+    backdrop-filter: blur(25px);
+    -webkit-backdrop-filter: blur(25px);
+    border: 1px solid rgba(52, 211, 153, 0.2);
+    border-radius: 28px;
+    padding: 42px 36px;
+    box-shadow: 0 40px 80px -20px rgba(0,0,0,0.9), inset 0 1px 1px rgba(255,255,255,0.05);
+}
+
+.glass-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0; border-radius: 28px;
+    background: radial-gradient(600px circle at var(--mouse-x, 0px) var(--mouse-y, 0px), rgba(52, 211, 153, 0.08), transparent 50%);
+    z-index: 1; pointer-events: none;
+}
+
+.card-header-meta { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+.section-title { font-family: 'Space Grotesk', sans-serif; font-size: 30px; font-weight: 700; color: #ffffff; letter-spacing: -0.5px; }
+.muted-text { font-size: 14px; color: #94a3b8; margin-top: 8px; line-height: 1.6; }
+
+/* Form Components Framework */
+.input-label { display: block; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: #34d399; margin-bottom: 8px; }
+.input-field {
+    width: 100%; padding: 15px 18px; background: rgba(0, 0, 0, 0.5); border: 1px solid rgba(52, 211, 153, 0.15);
+    border-radius: 14px; color: #ffffff; font-size: 14.5px; font-family: inherit; transition: all 0.25s ease; outline: none;
+}
+.input-field:focus { border-color: #34d399; box-shadow: 0 0 16px rgba(52, 211, 153, 0.25); background: rgba(0, 0, 0, 0.65); }
+.text-center-placeholder { text-align: center; font-size: 16px; letter-spacing: 0.5px; }
+
+/* AI Engine Workspace Integration Styling */
+.ai-control-layer { padding: 16px; border: 1px solid rgba(52, 211, 153, 0.18); border-radius: 16px; background: rgba(16, 185, 129, 0.02); }
+.ai-mini-label { display: block; font-size: 10px; color: #34d399; margin-bottom: 10px; text-transform: uppercase; font-weight: 800; letter-spacing: 1.5px; }
+
+/* Interactive Buttons */
+.btn-primary-emerald {
+    width: 100%; padding: 16px; background: linear-gradient(135deg, #059669 0%, #10b981 50%, #34d399 100%);
+    color: #ffffff; border: none; border-radius: 14px; font-size: 15px; font-weight: 600; cursor: pointer;
+    box-shadow: 0 12px 24px -6px rgba(16,185,129,0.35); transition: all 0.25s ease;
+}
+.btn-primary-emerald:hover { transform: translateY(-2px); box-shadow: 0 18px 30px -6px rgba(16,185,129,0.5); filter: brightness(1.1); }
+
+.btn-secondary-emerald {
+    width: 100%; padding: 12px; background: rgba(16, 185, 129, 0.05); border: 1px solid rgba(52, 211, 153, 0.25); 
+    color: #34d399; border-radius: 10px; font-weight: 600; font-size: 13.5px; cursor: pointer; transition: all 0.2s ease;
+}
+.btn-secondary-emerald:hover { background: rgba(16, 185, 129, 0.15); color: #ffffff; border-color: #34d399; }
+
+.btn-secondary-gold {
+    width: 100%; padding: 12px; background: rgba(217, 119, 6, 0.05); border: 1px solid rgba(251, 191, 36, 0.25); 
+    color: #fbbf24; border-radius: 10px; font-weight: 600; font-size: 13.5px; cursor: pointer; transition: all 0.2s ease;
+}
+.btn-secondary-gold:hover { background: rgba(217, 119, 6, 0.15); color: #ffffff; border-color: #fbbf24; }
+
+/* Terminal Output Box Design */
+.terminal-link-box { margin-top: 28px; padding: 20px; background: rgba(0, 10, 5, 0.6); border: 1px dashed rgba(52, 211, 153, 0.4); border-radius: 16px; }
+.terminal-title { font-size: 13.5px; color: #a7f3d0; margin-bottom: 12px; font-weight: 600; }
+.URL-field-style { background: rgba(0,0,0,0.5) !important; color: #34d399 !important; border-color: rgba(52, 211, 153, 0.2) !important; margin-bottom: 14px; font-family: monospace; }
+
+/* Lock Screen Gate Layout */
+.lock-icon-wrapper { font-size: 40px; margin: 0 auto; width: 80px; height: 80px; background: rgba(52, 211, 153, 0.06); border-radius: 50%; display: flex; align-items: center; justify-content: center; border: 1px solid rgba(52, 211, 153, 0.2); color: #34d399; }
+
+/* Badges Tags */
+.festival-badge { display: inline-block; padding: 6px 14px; background: rgba(16, 185, 129, 0.08); border: 1px solid rgba(52, 211, 153, 0.25); border-radius: 20px; font-size: 10.5px; font-weight: 700; color: #34d399; text-transform: uppercase; letter-spacing: 1px; }
+.secure-badge { display: inline-block; padding: 6px 14px; background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 20px; font-size: 10.5px; font-weight: 600; color: #94a3b8; }
+
+/* Card Presentation Elements */
+.premium-ribbon { display: flex; justify-content: center; margin-bottom: 10px; }
+.sender-main-tag { font-family: 'Space Grotesk', sans-serif; font-size: 36px; color: #ffffff; font-weight: 700; letter-spacing: -0.5px; }
+.divider-gold { width: 60px; height: 3px; background: linear-gradient(90deg, transparent, #fbbf24, transparent); margin: 20px auto; }
+.message-text { font-size: 18px; line-height: 1.8; color: #e2e8f0; white-space: pre-wrap; font-weight: 400; font-style: italic; }
+.view-actions-grid { display: flex; flex-direction: column; gap: 14px; margin-top: 40px; width: 100%; }
+.text-center-flex { text-align: center; text-decoration: none; display: flex; align-items: center; justify-content: center; border-radius: 14px; height: 50px; }
