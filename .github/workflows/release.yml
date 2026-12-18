@@ -1,0 +1,29 @@
+name: Build and Release Static Site
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Package static site
+        id: package
+        run: |
+          ASSET_PATH="static-site-${GITHUB_REF_NAME}.zip"
+          zip -q -r "$ASSET_PATH" . -x ".git/*" ".github/*" "$ASSET_PATH"
+          sha256sum "$ASSET_PATH" > "$ASSET_PATH.sha256"
+          echo "asset_path=$ASSET_PATH" >> "$GITHUB_OUTPUT"
+
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            ${{ steps.package.outputs.asset_path }}
+            ${{ steps.package.outputs.asset_path }}.sha256
