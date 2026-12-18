@@ -3,7 +3,7 @@ name: Build and Release Static Site
 on:
   push:
     tags:
-      - "v*"
+      - "v0.01"
 
 permissions:
   contents: write
